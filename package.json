@@ -5,13 +5,13 @@
     "test:unit": "node --test test/*.test.js"
   },
   "dependencies": {
-    "@mailerlite/mailerlite-nodejs": "^1.9.0",
-    "axios": "^1.21.0",
+    "@mailerlite/mailerlite-nodejs": "^1.10.0",
+    "axios": "^1.22.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.22.3",
-    "express-rate-limit": "^8.7.3",
-    "jose": "^6.2.15",
+    "express-rate-limit": "^8.7.6",
+    "jose": "^6.3.1",
     "multer": "^2.5.0"
   }
 }

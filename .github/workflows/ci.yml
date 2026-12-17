@@ -1,0 +1,43 @@
+name: CI
+
+# Runs the unit tests on every PR, so a Dependabot bump that breaks the
+# server shows up before it's merged, and checks the installed packages for
+# known high or critical vulnerabilities.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  schedule:
+    # Mondays, so a new advisory against what's on main shows up even in a
+    # week with no PRs.
+    - cron: '0 13 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Run unit tests
+        run: npm run test:unit
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high

@@ -1,0 +1,44 @@
+# Dependabot settings. Before this file existed the repo only got security
+# PRs, with nothing to keep the rest current between them.
+# Options: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    # Wait a few days before proposing a brand new release, so a bad or
+    # hijacked publish has time to be pulled. Security updates skip this.
+    cooldown:
+      default-days: 3
+    groups:
+      # Every security fix in one PR, opened as soon as an advisory lands.
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      # Everything else that isn't a major version, in one weekly PR.
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    # Majors (express 5, dotenv 17, ...) come one at a time.
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"

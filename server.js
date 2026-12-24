@@ -8,6 +8,9 @@ const { rateLimit } = require("express-rate-limit");
 
 dotenv.config();
 
+// jose needs the Web Crypto global, which Node 18 doesn't expose by default.
+globalThis.crypto ??= require("node:crypto").webcrypto;
+
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const MAX_EMAIL_LENGTH = 254;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
